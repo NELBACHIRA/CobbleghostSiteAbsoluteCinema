@@ -1,0 +1,69 @@
+
+@import "tailwindcss";
+
+@theme {
+  --font-rajdhani: "Rajdhani", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --color-cobble-dark: #0a0b10;
+  --color-cobble-card: #161821;
+  --color-cobble-accent: #7c3aed;
+  --color-cobble-ghost: #9d70ff;
+  --color-cobble-gold: #fbbf24;
+  
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+}
+
+@layer base {
+  body {
+    @apply bg-cobble-dark text-white font-inter;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-rajdhani font-bold;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-2 bg-cobble-accent hover:bg-cobble-ghost text-white rounded-lg font-bold transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-cobble-accent/20;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg font-bold transition-all;
+  }
+
+  .card-gamer {
+    @apply bg-cobble-card border border-white/5 rounded-xl overflow-hidden hover:border-cobble-ghost/50 transition-all duration-300;
+  }
+
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(157, 112, 255, 0.5);
+}
+
+.bg-mesh {
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cobble-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cobble-accent/50 rounded-full hover:bg-cobble-accent;
+}
